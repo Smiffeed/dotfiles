@@ -105,6 +105,38 @@ if command -v luac >/dev/null 2>&1 && [ -d "$REPO_DIR/nvim" ]; then
     done < <(find "$REPO_DIR/nvim" -type f -name "*.lua" 2>/dev/null | sort)
 fi
 
+# 6. Role launchers: dry-run cases, and no launch site names an app the launchers own
+echo -n "Checking role launchers... "
+role_errors=""
+expect() {  # expect "<wanted output>" VAR=value... command args...
+    local want="$1"; shift
+    local got
+    got=$(env PATH="$REPO_DIR/launch/.local/bin:$PATH" DOT_DRY_RUN=1 XDG_RUNTIME_DIR=/nonexistent "$@" 2>&1) || true
+    [ "$got" = "$want" ] || role_errors+="  $*: got '$got', want '$want'"$'\n'
+}
+expect "alacritty"                         TERMINAL=alacritty dot-term
+expect "alacritty --class nmtui -e nmtui"  TERMINAL=alacritty dot-term --app-id nmtui -e nmtui
+expect "foot --app-id=x --title=T htop"    TERMINAL=foot dot-term --app-id x --title=T htop
+expect "kitty -e htop"                     TERMINAL=kitty dot-term --app-id x htop
+expect "alacritty -e nvim -p a b"          TERMINAL=alacritty EDITOR="nvim -p" dot-edit a b
+expect "firefox https://x"                 BROWSER=firefox dot-browse https://x
+if command -v foot >/dev/null 2>&1; then
+    expect "foot --app-id=fc yazi /home"   TERMINAL=alacritty dot-files --app-id=fc /home
+fi
+# shortcut: matches app names as words; exempt lines/files are listed here, extend when a new one is legitimate
+hardcoded=$(cd "$REPO_DIR" && git ls-files -co --exclude-standard \
+    | grep -vE '^(launch|foot|nvim|tmux|brave-gmail|\.agents)/|\.md$|\.bak|^check\.sh$|/rules\.kdl$' \
+    | xargs -d '\n' grep -nwE 'foot|footclient|alacritty|brave-origin' 2>/dev/null \
+    | grep -vE 'jcode|foot --server' || true)
+[ -n "$hardcoded" ] && role_errors+="  launch sites must call dot-term/dot-files/dot-edit/dot-browse:"$'\n'"$hardcoded"$'\n'
+if [ -z "$role_errors" ]; then
+    echo "OK"
+else
+    echo "FAILED"
+    printf '%s' "$role_errors"
+    ERRORS=$((ERRORS + 1))
+fi
+
 if [ "$ERRORS" -gt 0 ]; then
     echo "==> Validation FAILED with $ERRORS error(s)."
     exit 1
