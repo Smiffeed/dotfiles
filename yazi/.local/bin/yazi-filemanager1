@@ -27,7 +27,7 @@ class FileManagerService(dbus.service.Object):
                 paths.append(uri)
         
         target = paths[0] if paths else os.path.expanduser('~/Downloads')
-        subprocess.Popen(['foot', 'yazi', target])
+        subprocess.Popen(['dot-files', target])
 
     @dbus.service.method('org.freedesktop.FileManager1', in_signature='ass', out_signature='')
     def ShowFolders(self, URIs, StartupId):

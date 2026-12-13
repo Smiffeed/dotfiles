@@ -42,7 +42,7 @@ if [ "$save" = "1" ]; then
         target_entry="$target"
     fi
 
-    foot --app-id="file_chooser" --title="Save File: [Enter] Confirm | [q] Save into folder | [a] New name | [Q] Cancel" yazi --chooser-file="$out" --cwd-file="$cwd_file" "$target_entry" || true
+    dot-files --app-id=file_chooser --title="Save File: [Enter] Confirm | [q] Save into folder | [a] New name | [Q] Cancel" --chooser-file="$out" --cwd-file="$cwd_file" "$target_entry" || true
 
     # If user pressed Enter on a file, $out already has the chosen file path.
     # If $out is empty, but user navigated into a folder and pressed 'q',
@@ -83,7 +83,7 @@ else
         title="Choose File: [l/→] Open folder | [Enter] Choose | [q] Cancel"
     fi
 
-    foot --app-id="file_chooser" --title="$title" yazi --chooser-file="$out" --cwd-file="$cwd_file" "$path" || true
+    dot-files --app-id=file_chooser --title="$title" --chooser-file="$out" --cwd-file="$cwd_file" "$path" || true
 
     # Fallback for directory mode: if user navigated into a folder and exited with 'q'
     if [ ! -s "$out" ] && [ -s "$cwd_file" ]; then

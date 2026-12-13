@@ -1,7 +1,7 @@
 [Desktop Entry]
 Name=Yazi
 Comment=Yazi File Manager
-Exec=foot yazi %u
+Exec=dot-files %u
 Terminal=false
 Type=Application
 Icon=yazi

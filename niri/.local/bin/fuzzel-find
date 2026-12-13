@@ -62,9 +62,9 @@ if [ -z "$SELECTION" ]; then
     exit 0
 fi
 
-# 1. Directories -> Open in Yazi inside Foot
+# 1. Directories -> Open in the file manager
 if [ -d "$SELECTION" ]; then
-    exec foot yazi "$SELECTION"
+    exec dot-files "$SELECTION"
 fi
 
 # 2. Files -> Check if text file to open in Neovim, else system default
@@ -76,7 +76,7 @@ if [ -f "$SELECTION" ]; then
     # Match common text/script/config extensions
     case "$ext_lower" in
         txt|sh|bash|zsh|fish|csv|tsv|md|markdown|json|yaml|yml|toml|kdl|conf|ini|cfg|lua|py|c|cpp|h|hpp|rs|go|js|ts|jsx|tsx|html|css|scss|sass|xml|sql|log|diff|patch|env|service)
-            exec foot nvim "$SELECTION"
+            exec dot-edit "$SELECTION"
             ;;
     esac
 
@@ -84,7 +84,7 @@ if [ -f "$SELECTION" ]; then
     mime=$(file -b --mime-type "$SELECTION" 2>/dev/null)
     case "$mime" in
         text/*|application/json|application/x-shellscript|application/xml|application/javascript)
-            exec foot nvim "$SELECTION"
+            exec dot-edit "$SELECTION"
             ;;
     esac
 

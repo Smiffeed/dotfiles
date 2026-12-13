@@ -17,7 +17,7 @@
     "tooltip": false,
     "tooltip-format": "App launcher",
     "on-click": "sh -c 'pkill -x fuzzel || fuzzel'",
-    "on-click-right": "foot",
+    "on-click-right": "dot-term",
     "on-click-middle": "niri msg action close-window",
     "on-scroll-up": "niri msg action focus-column-left",
     "on-scroll-down": "niri msg action focus-column-right"

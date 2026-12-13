@@ -4,7 +4,7 @@
     "format": "{icon} {capacity}%",
     "format-time": "{H} hours {M} minutes",
     "on-Click": "mode",
-    "on-click-right": "foot --app-id battery bash -c 'upower -i /org/freedesktop/UPower/devices/battery_BAT0; read'",
+    "on-click-right": "dot-term --app-id battery bash -c 'upower -i /org/freedesktop/UPower/devices/battery_BAT0; read'",
     "format-warning": "{icon} Battery low {capacity}%",
     "format-critical": "󰂃 Connect charger {capacity}%",
     "format-full": "󰂄 {capacity}%",

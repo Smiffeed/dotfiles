@@ -1,17 +1,17 @@
 [opener]
 edit = [
-	{ run = 'nvim %s', block = true, desc = "nvim" },
+	{ run = '${EDITOR:-nvim} %s', block = true, desc = "$EDITOR" },
 ]
-brave-origin = [
-	{ run = 'brave-origin %s', orphan = true, desc = "Open in Brave Origin" }
+browser = [
+	{ run = 'dot-browse %s', orphan = true, desc = "Open in browser" }
 ]
 
 [open]
 prepend_rules = [
-	{ url = "*.{html,htm,xhtml}", use = [ "brave-origin", "edit", "reveal" ] },
-	{ mime = "text/html", use = [ "brave-origin", "edit", "reveal" ] },
+	{ url = "*.{html,htm,xhtml}", use = [ "browser", "edit", "reveal" ] },
+	{ mime = "text/html", use = [ "browser", "edit", "reveal" ] },
 	{ url = "*.{md,markdown,txt}", use = [ "edit", "reveal" ] },
 	{ mime = "text/*", use = [ "edit", "reveal" ] },
 	{ mime = "application/{json,ndjson,yaml,x-yaml,toml,xml,javascript,x-sh,sql}", use = [ "edit", "reveal" ] },
-	{ mime = "application/pdf", use = [ "open", "brave-origin" ] },
+	{ mime = "application/pdf", use = [ "open", "browser" ] },
 ]
