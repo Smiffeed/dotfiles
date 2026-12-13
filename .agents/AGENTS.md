@@ -17,6 +17,7 @@ This directory contains definitions and skills for AI agents to help manage this
   - File search tool (`Mod+S`): `niri/.local/bin/fuzzel-find`
   - Window switcher (`Mod+U`): `niri/.config/niri/scripts/fuzzel-window-switch.sh`
   - Emoji picker (`Mod+.`): `bemoji/.local/bin/bemoji`
+- **Role launchers** (`launch/`): `dot-term`, `dot-files`, `dot-edit`, `dot-browse` in `launch/.local/bin/`; defaults in `launch/.config/environment.d/50-dotfiles.conf`, per-machine overrides in untracked `~/.config/environment.d/90-local.conf`. Never name a terminal/browser in a launch site; `check.sh` enforces it.
 - **Terminal & Shell**:
   - Foot terminal: `foot/.config/foot/foot.ini`
   - ZSH shell: `zsh/.zshrc` (smart jump with `zoxide`)

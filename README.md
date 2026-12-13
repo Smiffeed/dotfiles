@@ -12,13 +12,19 @@ This setup is a curated blend of various community configurations that I have co
 
 ## 🧰 Tools & Software
 
+### Choosing your apps
+
+Keybinds, bars, yazi and fuzzel never name a terminal or browser. They call the role launchers in the `launch` package: `dot-term`, `dot-files` (yazi, always in foot for image previews), `dot-edit` and `dot-browse`. These read `$TERMINAL`, `$EDITOR` and `$BROWSER`; the defaults live in `launch/.config/environment.d/50-dotfiles.conf` (`dot-browse` falls back to your system default browser).
+
+To pick different apps on one machine, create `~/.config/environment.d/90-local.conf` (not tracked), for example `TERMINAL=alacritty`, then log out and back in. `./check.sh` fails if a config names an app directly instead of calling a launcher.
+
 ### 1. Core Stack
 These are the foundational tools that make up this desktop environment:
 
 | Category | Tool / Software | Notes |
 | :--- | :--- | :--- |
 | **Compositor** | [Niri](https://github.com/YaLTeR/niri) | Scrollable-tiling Wayland compositor |
-| **Terminal** | [Foot](https://codeberg.org/dnkl/foot) | Fast, lightweight, Wayland-native terminal emulator |
+| **Terminal** | [Foot](https://codeberg.org/dnkl/foot) | Default terminal; swap it per machine (see *Choosing your apps*) |
 | **App Launcher** | [Fuzzel](https://codeberg.org/dnkl/fuzzel) | Application launcher for Wayland |
 | **File Manager** | [Yazi](https://github.com/sxyazi/yazi) | Blazing fast terminal file manager |
 | **Lock / Power** | [wlogout](https://github.com/ArtsyMacaw/wlogout) | Wayland logout menu |
@@ -104,7 +110,7 @@ rm -f ~/.zshrc ~/.vimrc
 ### 4. Symlink with Stow
 Run the following command from inside the `~/Workspaces/dotfiles` directory to safely generate symlinks:
 ```bash
-stow -v -t ~ niri waybar noctalia zsh vim tmux mako foot fuzzel yazi pipewire nvim fcitx5
+stow -v -t ~ launch niri waybar noctalia zsh vim tmux mako foot fuzzel yazi pipewire nvim fcitx5
 ```
 *   `-v` (Verbose): Prints a confirmation checklist of every link created.
 *   `-t ~` (Target): Explicitly targets your User Home folder.
