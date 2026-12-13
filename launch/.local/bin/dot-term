@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Role launcher: run a command in $TERMINAL and wait for the window to close.
+# Usage: dot-term [--app-id ID] [--title T] [-e] [command...]
+# DOT_DRY_RUN=1 prints the command instead of running it.
+set -euo pipefail
+
+app_id="" title=""
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --app-id) app_id="$2"; shift 2 ;;
+        --app-id=*) app_id="${1#*=}"; shift ;;
+        --title) title="$2"; shift 2 ;;
+        --title=*) title="${1#*=}"; shift ;;
+        -e) shift; break ;;  # accepted so "terminal -e cmd" callers work unchanged
+        --) shift; break ;;
+        *) break ;;
+    esac
+done
+
+run() { if [ -n "${DOT_DRY_RUN:-}" ]; then printf '%s\n' "$*"; exit 0; else exec "$@"; fi; }
+
+term="${TERMINAL:-foot}"
+case "$term" in
+    foot)
+        args=()
+        [ -n "$app_id" ] && args+=(--app-id="$app_id")
+        [ -n "$title" ] && args+=(--title="$title")
+        sock="${XDG_RUNTIME_DIR:-/tmp}/foot-${WAYLAND_DISPLAY:-wayland-0}.sock"
+        # footclient shares the autostarted foot server (less memory); plain foot if it is down
+        if [ -S "$sock" ] && command -v footclient >/dev/null; then
+            run footclient -E "${args[@]}" "$@"
+        else
+            run foot "${args[@]}" "$@"
+        fi
+        ;;
+    alacritty)
+        args=()
+        [ -n "$app_id" ] && args+=(--class "$app_id")
+        [ -n "$title" ] && args+=(--title "$title")
+        [ $# -gt 0 ] && args+=(-e)
+        run alacritty "${args[@]}" "$@"
+        ;;
+    *)
+        # shortcut: other terminals get only "-e cmd" (app-id/title dropped); add a case when one needs them
+        if [ $# -gt 0 ]; then run "$term" -e "$@"; else run "$term"; fi
+        ;;
+esac

@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Role launcher: open URLs or files in $BROWSER, else the system default web browser.
+# Usage: dot-browse [url-or-file...]
+set -euo pipefail
+
+run() { if [ -n "${DOT_DRY_RUN:-}" ]; then printf '%s\n' "$*"; exit 0; else exec "$@"; fi; }
+
+if [ -n "${BROWSER:-}" ]; then
+    # shortcut: treats $BROWSER as one command, not the colon-separated list some tools allow
+    run "$BROWSER" "$@"
+fi
+
+desktop="$(xdg-settings get default-web-browser 2>/dev/null || true)"
+if [ -n "$desktop" ] && command -v gtk-launch >/dev/null; then
+    run gtk-launch "$desktop" "$@"
+elif [ $# -gt 0 ]; then
+    run xdg-open "$1"
+else
+    echo "dot-browse: set \$BROWSER or a default web browser (xdg-settings set default-web-browser ...)" >&2
+    exit 1
+fi

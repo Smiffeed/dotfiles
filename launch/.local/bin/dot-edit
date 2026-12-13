@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Role launcher: open files in $EDITOR inside a terminal.
+# Usage: dot-edit [file...]
+set -euo pipefail
+# $EDITOR is split on purpose so values like "nvim -p" work
+# shellcheck disable=SC2086
+exec dot-term ${EDITOR:-nvim} "$@"

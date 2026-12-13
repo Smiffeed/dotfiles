@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Role launcher: open yazi in a terminal. Uses foot when installed (yazi image previews need it).
+# Usage: dot-files [--app-id ID] [--title T] [yazi args...]
+set -euo pipefail
+
+opts=()
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --app-id|--title) opts+=("$1" "$2"); shift 2 ;;
+        --app-id=*|--title=*) opts+=("$1"); shift ;;
+        *) break ;;
+    esac
+done
+
+command -v foot >/dev/null && export TERMINAL=foot
+exec dot-term "${opts[@]}" yazi "$@"
