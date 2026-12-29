@@ -1,3 +1,8 @@
 .env
 __pycache__/
 *.pyc
+
+# Backups that tools leave next to configs they rewrite
+*.bak
+*.bak-*
+*.toml-[0-9]*
