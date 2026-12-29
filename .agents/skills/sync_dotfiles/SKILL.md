@@ -18,5 +18,5 @@ To commit and push dotfile changes:
 5. **Delayed Push Protocol**: Do NOT push automatically after modifying configurations. Wait for explicit user confirmation that the change works on their machine.
 6. **Push**: Once confirmed, push to the remote repository:
    ```bash
-   git push origin master
+   git push origin main
    ```
