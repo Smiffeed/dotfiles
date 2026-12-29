@@ -175,6 +175,7 @@ This repository includes custom AI Agent Skills (in `.agents/skills/`) designed 
 When pushing updates, we strictly use **Conventional Commits** (e.g., `feat(niri): update keybinds`). A script is provided to enforce this workflow:
 ```bash
 cd ~/Workspaces/dotfiles
+git add <paths>   # push.sh commits only what you staged
 ./push.sh "feat(scope): your commit message here"
 ```
 

@@ -7,11 +7,16 @@ if [ -z "$1" ]; then
   exit 1
 fi
 
+if git diff --cached --quiet; then
+  echo "Error: Nothing staged. Stage the files for this commit first: git add <paths>"
+  git status --short
+  exit 1
+fi
+
 ./check.sh || {
   echo "Validation checks failed. Commit aborted."
   exit 1
 }
 
-git add .
-git commit -m "$1"
+git commit -m "$1" || exit 1
 git push origin main
