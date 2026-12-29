@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-set -e
 
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 ERRORS=0
@@ -30,7 +29,19 @@ if command -v fuzzel >/dev/null 2>&1; then
     fi
 fi
 
-# 3. Validate TOML Configurations (including Yazi schema)
+# 3. Validate Kanata Configuration
+if command -v kanata >/dev/null 2>&1; then
+    echo -n "Checking Kanata configuration... "
+    if kanata_error=$(kanata --check --cfg "$REPO_DIR/kanata/.config/kanata/config.kbd" 2>&1); then
+        echo "OK"
+    else
+        echo "FAILED"
+        echo "$kanata_error"
+        ERRORS=$((ERRORS + 1))
+    fi
+fi
+
+# 4. Validate TOML Configurations (including Yazi schema)
 if command -v python3 >/dev/null 2>&1; then
     echo -n "Checking TOML configurations (including Yazi rules)... "
     toml_error=$(python3 -c "
@@ -67,7 +78,7 @@ if errors:
     fi
 fi
 
-# 4. Check syntax of all executable scripts and shell scripts
+# 5. Check syntax of all executable scripts and shell scripts
 echo "Checking script syntax..."
 while IFS= read -r script; do
     shebang=$(head -n 1 "$script" 2>/dev/null || true)
@@ -91,7 +102,7 @@ while IFS= read -r script; do
     fi
 done < <(find "$REPO_DIR" -type f \( -name "*.sh" -o -path "*/bin/*" \) -not -path "*/.git/*" | sort)
 
-# 5. Check syntax of Lua configurations (Neovim)
+# 6. Check syntax of Lua configurations (Neovim)
 if command -v luac >/dev/null 2>&1 && [ -d "$REPO_DIR/nvim" ]; then
     while IFS= read -r lua_file; do
         rel_path="${lua_file#$REPO_DIR/}"
@@ -105,7 +116,7 @@ if command -v luac >/dev/null 2>&1 && [ -d "$REPO_DIR/nvim" ]; then
     done < <(find "$REPO_DIR/nvim" -type f -name "*.lua" 2>/dev/null | sort)
 fi
 
-# 6. Role launchers: dry-run cases, and no launch site names an app the launchers own
+# 7. Role launchers: dry-run cases, and no launch site names an app the launchers own
 echo -n "Checking role launchers... "
 role_errors=""
 expect() {  # expect "<wanted output>" VAR=value... command args...
@@ -125,7 +136,7 @@ if command -v foot >/dev/null 2>&1; then
 fi
 # shortcut: matches app names as words; exempt lines/files are listed here, extend when a new one is legitimate
 hardcoded=$(cd "$REPO_DIR" && git ls-files -co --exclude-standard \
-    | grep -vE '^(launch|foot|nvim|tmux|brave-gmail|\.agents)/|\.md$|\.bak|^check\.sh$|/rules\.kdl$' \
+    | grep -vE '^(launch|foot|nvim|tmux|brave-gmail|\.agents)/|\.md$|^check\.sh$|/rules\.kdl$' \
     | xargs -d '\n' grep -nwE 'foot|footclient|alacritty|brave-origin' 2>/dev/null \
     | grep -vE 'jcode|foot --server' || true)
 [ -n "$hardcoded" ] && role_errors+="  launch sites must call dot-term/dot-files/dot-edit/dot-browse:"$'\n'"$hardcoded"$'\n'
