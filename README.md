@@ -16,7 +16,7 @@ This setup is a curated blend of various community configurations that I have co
 
 Keybinds, bars, yazi and fuzzel never name a terminal or browser. They call the role launchers in the `launch` package: `dot-term`, `dot-files` (yazi, always in foot for image previews), `dot-edit` and `dot-browse`. These read `$TERMINAL`, `$EDITOR` and `$BROWSER`; the defaults live in `launch/.config/environment.d/50-dotfiles.conf` (`dot-browse` falls back to your system default browser).
 
-To pick different apps on one machine, create `~/.config/environment.d/90-local.conf` (not tracked), for example `TERMINAL=alacritty`, then log out and back in. `./check.sh` fails if a config names an app directly instead of calling a launcher.
+To pick different apps on one machine, create `~/.config/environment.d/90-local.conf` (not tracked), for example `TERMINAL=alacritty`, then run `systemctl --user daemon-reload` and log out and back in (the reload matters when lingering is on, because the user manager then survives logout). `./check.sh` fails if a config names an app directly instead of calling a launcher.
 
 ### 1. Core Stack
 These are the foundational tools that make up this desktop environment:
