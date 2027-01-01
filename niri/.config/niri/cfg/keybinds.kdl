@@ -13,7 +13,7 @@ binds {
     MOD+RETURN                          hotkey-overlay-title="Open Terminal" { spawn "dot-term"; }
     MOD+E                               hotkey-overlay-title="Open App Launcher: Fuzzel launcher" { spawn-sh "~/.local/bin/desktop-helper launcher"; }
     MOD+S                               hotkey-overlay-title="Find File/Folder" { spawn-sh "~/.local/bin/fuzzel-find"; }
-    MOD+U                               allow-inhibiting=false hotkey-overlay-title="Window Switcher" { spawn "sh" "-c" "~/Workspaces/dotfiles/niri/.config/niri/scripts/fuzzel-window-switch.sh"; }
+    MOD+U                               allow-inhibiting=false hotkey-overlay-title="Window Switcher" { spawn-sh "~/.config/niri/scripts/fuzzel-window-switch.sh"; }
     MOD+B                               hotkey-overlay-title="Open Browser" { spawn "dot-browse"; }
     MOD+ALT+L                           hotkey-overlay-title="Lock Screen: wlogout lock" { spawn-sh "wlogout"; }
     MOD+SHIFT+E				{ quit; }
@@ -157,10 +157,4 @@ binds {
     CTRL+ALT+DELETE                     { quit; } // Also quits Niri
     MOD+SHIFT+P                         { power-off-monitors; } // Turn off screens (useful for OLED or privacy)
     MOD+O                               repeat=false { toggle-overview; }
-
-    // >>> jcode launch hotkeys (managed) >>>
-    Super+Semicolon hotkey-overlay-title="jcode: dotfiles" { spawn "sh" "-c" "if [ -d '/home/smiffeed/Workspaces/dotfiles' ]; then cd '/home/smiffeed/Workspaces/dotfiles'; else cd \"$HOME\"; fi; exec 'foot' '/home/smiffeed/.jcode/builds/versions/0.60.0/jcode-linux-x86_64.bin' --spawn-hotkey 'cmd+;'"; }
-    Super+Apostrophe hotkey-overlay-title="jcode: home" { spawn "sh" "-c" "if [ -d '/home/smiffeed' ]; then cd '/home/smiffeed'; else cd \"$HOME\"; fi; exec 'foot' '/home/smiffeed/.jcode/builds/versions/0.60.0/jcode-linux-x86_64.bin' --spawn-hotkey 'cmd+'\\'''"; }
-    Super+bracketleft hotkey-overlay-title="jcode: Obsidian-Notes" { spawn "sh" "-c" "if [ -d '/home/smiffeed/Workspaces/Obsidian-Notes' ]; then cd '/home/smiffeed/Workspaces/Obsidian-Notes'; else cd \"$HOME\"; fi; exec 'foot' '/home/smiffeed/.jcode/builds/versions/0.60.0/jcode-linux-x86_64.bin' --spawn-hotkey 'cmd+['"; }
-    // <<< jcode launch hotkeys (managed) <<<
 }
