@@ -1,0 +1,89 @@
+# Canonical active dev repos for multi-device bootstrap.
+# Sync with: python3 sync-workspaces.py [--dry-run] [--ssh] [--no-orca]
+
+root = "~/Workspaces"
+
+[[repos]]
+repo = "Smiffeed/dotfiles"
+dir = "dotfiles"
+orca = true
+
+[[repos]]
+repo = "Smiffeed/second-brain"
+dir = "Obsidian-Notes"
+orca = true
+
+[[repos]]
+repo = "Smiffeed/agent-skills"
+dir = "agent-skills"
+orca = true
+
+[[repos]]
+repo = "Smiffeed/policysign"
+dir = "policysign"
+orca = true
+
+[[repos]]
+repo = "Smiffeed/ea-lab"
+dir = "ea-lab"
+orca = true
+
+[[repos]]
+repo = "Smiffeed/ea-lab-data"
+dir = "ea-lab-data"
+orca = true
+
+[[repos]]
+repo = "Smiffeed/Quant-Wiki"
+dir = "Quant-Wiki"
+orca = true
+
+[[repos]]
+repo = "Smiffeed/sec_edgar_rag_analyzer"
+dir = "sec_edgar_rag_analyzer"
+orca = true
+
+[[repos]]
+repo = "Smiffeed/find-money"
+dir = "find-money"
+orca = true
+
+[[repos]]
+repo = "Smiffeed/career-data"
+dir = "career-data"
+orca = true
+
+[[repos]]
+repo = "nutchapol-diff/rama_data_pipeline"
+dir = "rama_data_pipeline"
+orca = true
+
+[[repos]]
+repo = "nutchapol-diff/mssql_airflow"
+dir = "mssql_airflow"
+orca = true
+
+[[repos]]
+repo = "Smiffeed/Portfolio"
+dir = "Portfolio"
+orca = true
+
+[[repos]]
+repo = "WindyWin/Line-GTK"
+dir = "Line-GTK"
+orca = true
+
+[[repos]]
+repo = "Smiffeed/kol-brand-matching-engine"
+dir = "kol-brand-matching-engine"
+orca = true
+
+[[repos]]
+repo = "Smiffeed/ai-merch-pipeline"
+dir = "ai-merch-pipeline"
+orca = true
+
+[[repos]]
+repo = "Smiffeed/ai-job-search"
+dir = "ai-job-search"
+orca = true
