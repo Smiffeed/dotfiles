@@ -11,10 +11,12 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
 fi
 
 # Prevent cachyos-config from executing `pacman -Qtdq` on every shell startup via double-quoted alias
-pacman() { :; }
-source /usr/share/cachyos-zsh-config/cachyos-config.zsh
-unfunction pacman
-alias cleanup='sudo pacman -Rsn $(pacman -Qtdq)'
+if [[ -r /usr/share/cachyos-zsh-config/cachyos-config.zsh ]]; then
+  pacman() { :; }
+  source /usr/share/cachyos-zsh-config/cachyos-config.zsh
+  unfunction pacman
+  alias cleanup='sudo pacman -Rsn $(pacman -Qtdq)'
+fi
 export PATH="$HOME/.npm-global/bin:$PATH"
 
 [ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
