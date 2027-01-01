@@ -16,4 +16,4 @@ mailto_url = sys.argv[1]
 encoded_mailto = urllib.parse.quote(mailto_url)
 gmail_url = f"https://mail.google.com/mail/?extsrc=mailto&url={encoded_mailto}"
 
-subprocess.run(["brave-origin", gmail_url])
+subprocess.run(["dot-browse", gmail_url])
