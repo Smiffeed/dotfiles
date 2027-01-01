@@ -136,9 +136,9 @@ if command -v foot >/dev/null 2>&1; then
 fi
 # shortcut: matches app names as words; exempt lines/files are listed here, extend when a new one is legitimate
 hardcoded=$(cd "$REPO_DIR" && git ls-files -co --exclude-standard \
-    | grep -vE '^(launch|foot|nvim|tmux|brave-gmail|\.agents)/|\.md$|^check\.sh$|/rules\.kdl$' \
+    | grep -vE '^(launch|foot|nvim|tmux|\.agents)/|\.md$|^check\.sh$|/rules\.kdl$' \
     | xargs -d '\n' grep -nwE 'foot|footclient|alacritty|brave-origin' 2>/dev/null \
-    | grep -vE 'jcode|foot --server' || true)
+    | grep -v 'foot --server' || true)
 [ -n "$hardcoded" ] && role_errors+="  launch sites must call dot-term/dot-files/dot-edit/dot-browse:"$'\n'"$hardcoded"$'\n'
 if [ -z "$role_errors" ]; then
     echo "OK"
@@ -146,6 +146,16 @@ else
     echo "FAILED"
     printf '%s' "$role_errors"
     ERRORS=$((ERRORS + 1))
+fi
+
+# 8. No user's home path in tracked files: it breaks the config for everyone else
+echo -n "Checking for hard-coded home paths... "
+if home_paths=$(cd "$REPO_DIR" && git grep -nIE '/home/[A-Za-z0-9_-]+'); then
+    echo "FAILED (use \$HOME or ~)"
+    echo "$home_paths"
+    ERRORS=$((ERRORS + 1))
+else
+    echo "OK"
 fi
 
 if [ "$ERRORS" -gt 0 ]; then
