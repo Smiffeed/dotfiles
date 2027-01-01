@@ -54,5 +54,10 @@ paste-img() {
 export EDITOR=${EDITOR:-nvim}
 export VISUAL=${VISUAL:-$EDITOR}
 
+# Disable Forge CLI spinner spam (ora checks is-interactive / CI env var)
+forge() {
+    CI=1 command forge "$@"
+}
+
 # Hermes Agent command
 case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
